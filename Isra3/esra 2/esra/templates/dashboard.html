@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Security Dashboard | MEC Lost & Found{% endblock %}
+
+{% block content %}
+<div class="dashboard-header animate-fade">
+    <div>
+        <h1 class="section-title" style="text-align: left; margin-bottom: 0.5rem;">MEC Security Dashboard</h1>
+        <p style="color: var(--text-muted);">Central administrative control to track, audit, and update statuses of reported valuables.</p>
+    </div>
+</div>
+
+<!-- Fast Metric Snapshot Cards -->
+<div class="dash-stats-row animate-fade">
+    <div class="glass-card dash-stat-box">
+        <div>
+            <span class="stat-label">Pending Reports</span>
+            <h3 class="stat-count color-lost-text">{{ stats.lost }}</h3>
+        </div>
+        <i class="fas fa-exclamation-triangle color-lost-text"></i>
+    </div>
+    
+    <div class="glass-card dash-stat-box">
+        <div>
+            <span class="stat-label">Safekeeping (Found)</span>
+            <h3 class="stat-count color-found-text">{{ stats.found }}</h3>
+        </div>
+        <i class="fas fa-vault color-found-text"></i>
+    </div>
+
+    <div class="glass-card dash-stat-box">
+        <div>
+            <span class="stat-label">Successfully Returned</span>
+            <h3 class="stat-count color-returned-text">{{ stats.returned }}</h3>
+        </div>
+        <i class="fas fa-circle-check color-returned-text"></i>
+    </div>
+
+    <div class="glass-card dash-stat-box">
+        <div>
+            <span class="stat-label">Total Logs Created</span>
+            <h3 class="stat-count" style="color: #E2E8F0;">{{ stats.total }}</h3>
+        </div>
+        <i class="fas fa-folder-open" style="color: #CBD5E1;"></i>
+    </div>
+</div>
+
+<!-- Main Admin Activity Table -->
+<div class="glass-card dashboard-table-container animate-scale">
+    <h2 class="table-title"><i class="fas fa-list-ul" style="color: var(--primary-orange); margin-right: 0.5rem;"></i> Master Repository Records</h2>
+    
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Item Detail</th>
+                <th>Category</th>
+                <th>Location Logged</th>
+                <th>Date Logged</th>
+                <th style="text-align: center; width: 180px;">Manage Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    <!-- Column 1: Info and thumbnail -->
+                    <td>
+                        <div class="table-item-info">
+                            {% if item.image_filename %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="Thumb" class="table-item-thumb">
+                            {% else %}
+                                <div class="table-item-thumb-placeholder">
+                                    <i class="fas fa-box-open"></i>
+                                </div>
+                            {% endif %}
+                            <div>
+                                <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;">{{ item.itemName }}</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted); max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ item.description }}">{{ item.description }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    
+                    <!-- Column 2: Category -->
+                    <td>
+                        <span style="font-size: 0.8rem; padding: 4px 10px; background: rgba(255,255,255,0.05); border-radius: 4px;">{{ item.category }}</span>
+                    </td>
+                    
+                    <!-- Column 3: Location -->
+                    <td style="font-size: 0.9rem; color: #E2E8F0;">
+                        <i class="fas fa-location-pin" style="font-size: 0.8rem; color: #F97316; margin-right: 5px;"></i> {{ item.location }}
+                    </td>
+                    
+                    <!-- Column 4: Date -->
+                    <td style="font-size: 0.9rem; color: var(--text-muted);">
+                        {{ item.dateLost }}
+                    </td>
+
+                    <!-- Column 5: Status Dropdown Select -->
+                    <td style="text-align: center;">
+                        <select class="status-select" 
+                                data-id="{{ item._id }}" 
+                                data-current="{{ item.status }}"
+                                style="border-left: 4px solid {% if item.status == 'Lost' %}#EF4444{% elif item.status == 'Found' %}#3B82F6{% else %}#10B981{% endif %};"
+                        >
+                            <option value="Lost" {% if item.status == 'Lost' %}selected{% endif %}>🔴 Lost</option>
+                            <option value="Found" {% if item.status == 'Found' %}selected{% endif %}>🔵 Found (Safe)</option>
+                            <option value="Returned" {% if item.status == 'Returned' %}selected{% endif %}>🟢 Returned</option>
+                        </select>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 4rem 0; color: var(--text-muted);">
+                        <i class="fas fa-inbox fa-2x" style="margin-bottom: 1rem; display: block; opacity: 0.4;"></i>
+                        No logs currently loaded in the system database.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

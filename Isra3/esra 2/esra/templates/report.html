@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Report a Lost Item | MEC{% endblock %}
+
+{% block content %}
+<div class="form-container animate-scale">
+    <div class="glass-card form-card">
+        <div class="form-header">
+            <div class="form-main-icon"><i class="fas fa-clipboard-list"></i></div>
+            <h2>Log a Lost Property</h2>
+            <p>Please provide accurate details to help security identify your property.</p>
+        </div>
+
+        <form action="/submit-report" method="POST" enctype="multipart/form-data" autocomplete="off">
+            
+            <!-- Item Name -->
+            <div class="form-group">
+                <label for="itemName"><i class="fas fa-heading"></i> Item / Property Name</label>
+                <input type="text" id="itemName" name="itemName" placeholder="e.g., Black HP Laptop, Red Bottle" required autofocus>
+            </div>
+
+            <!-- Category & Date Row -->
+            <div class="form-row">
+                <div class="form-group col-6">
+                    <label for="category"><i class="fas fa-shapes"></i> Category</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>Select type</option>
+                        <option value="Electronics">Electronics / Gadgets</option>
+                        <option value="Documents">IDs & Documents</option>
+                        <option value="Bags">Bags & Purses</option>
+                        <option value="Accessories">Accessories / Keys</option>
+                        <option value="Stationery">Books & Stationery</option>
+                        <option value="Other">Other Items</option>
+                    </select>
+                </div>
+                <div class="form-group col-6">
+                    <label for="dateLost"><i class="fas fa-calendar-days"></i> Date Lost</label>
+                    <input type="date" id="dateLost" name="dateLost" required>
+                </div>
+            </div>
+
+            <!-- Location Selection Dropdown -->
+            <div class="form-group">
+                <label for="locationSelect"><i class="fas fa-map-pin"></i> Last Seen Location (at MEC)</label>
+                <select id="locationSelect" name="location" class="form-select" required>
+                    <option value="" disabled selected>Select Location</option>
+                    <option value="Student Hub">Student Hub</option>
+                    <option value="AKZ Building">AKZ Building</option>
+                    <option value="Library">Library</option>
+                    <option value="Building A">Building A</option>
+                    <option value="Building B">Building B</option>
+                    <option value="Ibr Building">Ibr Building</option>
+                </select>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description"><i class="fas fa-align-left"></i> Distinctive Features / Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="State logos, scratches, wallpapers, brand models, distinct keychains, etc." required></textarea>
+            </div>
+
+            <!-- Upload with drag & drop JS integration -->
+            <div class="form-group">
+                <label><i class="fas fa-camera"></i> Upload Image (Optional)</label>
+                <label class="file-drop-zone" for="itemImage">
+                    <i class="fas fa-cloud-arrow-up"></i>
+                    <br>
+                    <span>Drag & Drop an image here, or <strong>browse files</strong></span>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">Supports JPG, PNG, GIF. Max size 5MB.</p>
+                    <input type="file" id="itemImage" name="itemImage" accept="image/*">
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-paper-plane"></i> Submit Official Report
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Set default date input to today's date on load
+    document.getElementById('dateLost').valueAsDate = new Date();
+</script>
+{% endblock %}

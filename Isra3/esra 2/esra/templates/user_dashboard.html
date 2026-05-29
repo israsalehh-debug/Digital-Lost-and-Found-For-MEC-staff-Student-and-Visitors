@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | MEC Lost & Found{% endblock %}
+
+{% block content %}
+<div class="dashboard-header animate-fade">
+    <div>
+        <h1 class="section-title" style="text-align: left; margin-bottom: 0.5rem;">Welcome, {{ session.get('username') }}</h1>
+        <p style="color: var(--text-muted);">Track the active status of the property items you have submitted to security.</p>
+    </div>
+    <a href="/report" class="btn-primary"><i class="fas fa-plus-circle"></i> Log Another Item</a>
+</div>
+
+<!-- Metric Trackers -->
+<div class="dash-stats-row animate-fade">
+    <div class="glass-card dash-stat-box" style="border-left: 4px solid var(--color-lost);">
+        <div>
+            <span class="stat-label">Active Reports</span>
+            <h3 class="stat-count color-lost-text">{{ stats.lost }}</h3>
+        </div>
+        <i class="fas fa-bullhorn color-lost-text"></i>
+    </div>
+    
+    <div class="glass-card dash-stat-box" style="border-left: 4px solid var(--color-found);">
+        <div>
+            <span class="stat-label">Found / Safe-keeping</span>
+            <h3 class="stat-count color-found-text">{{ stats.found }}</h3>
+        </div>
+        <i class="fas fa-circle-check color-found-text"></i>
+    </div>
+
+    <div class="glass-card dash-stat-box" style="border-left: 4px solid var(--color-returned);">
+        <div>
+            <span class="stat-label">Successfully Reclaimed</span>
+            <h3 class="stat-count color-returned-text">{{ stats.returned }}</h3>
+        </div>
+        <i class="fas fa-handshake-angle color-returned-text"></i>
+    </div>
+</div>
+
+<!-- Personal Records List -->
+<div class="glass-card dashboard-table-container animate-scale">
+    <h2 class="table-title"><i class="fas fa-history" style="color: var(--primary-orange); margin-right: 8px;"></i> Your History Logs</h2>
+    
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Location Logged</th>
+                <th>Report Date</th>
+                <th style="text-align: center;">Live System Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    <!-- Item Info -->
+                    <td>
+                        <div class="table-item-info">
+                            {% if item.image_filename %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="Item Thumbnail" class="table-item-thumb">
+                            {% else %}
+                                <div class="table-item-thumb-placeholder"><i class="fas fa-box-open"></i></div>
+                            {% endif %}
+                            <div>
+                                <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;">{{ item.itemName }}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">{{ item.category }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    
+                    <!-- Location -->
+                    <td>
+                        <span style="font-size: 0.9rem;"><i class="fas fa-location-dot" style="color: var(--primary-orange); margin-right: 5px;"></i> {{ item.location }}</span>
+                    </td>
+                    
+                    <!-- Date -->
+                    <td style="font-size: 0.9rem; color: var(--text-muted);">
+                        {{ item.dateLost }}
+                    </td>
+                    
+                    <!-- Tracker Badge -->
+                    <td style="text-align: center;">
+                        <span class="status-badge {% if item.status == 'Lost' %}badge-lost{% elif item.status == 'Found' %}badge-found{% else %}badge-returned{% endif %}" 
+                              style="position: static; padding: 0.5rem 1.2rem; display: inline-block; border-radius: 6px; font-size: 0.8rem;">
+                            {% if item.status == 'Lost' %}
+                                <i class="fas fa-hourglass-half"></i> Reporting Active
+                            {% elif item.status == 'Found' %}
+                                <i class="fas fa-location-crosshairs"></i> Found (At Security Desk)
+                            {% else %}
+                                <i class="fas fa-circle-check"></i> Returned Successfully
+                            {% endif %}
+                        </span>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 5rem 0; color: var(--text-muted);">
+                        <i class="fas fa-folder-open fa-3x" style="margin-bottom: 1.5rem; display: block; opacity: 0.4;"></i>
+                        <h3>No reports logged yet.</h3>
+                        <p style="margin-top: 0.5rem;">Once you submit a lost item form, your logs will appear here so you can track them.</p>
+                        <a href="/report" class="btn-secondary" style="margin-top: 1.5rem; display: inline-flex;"><i class="fas fa-plus"></i> Create First Report</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

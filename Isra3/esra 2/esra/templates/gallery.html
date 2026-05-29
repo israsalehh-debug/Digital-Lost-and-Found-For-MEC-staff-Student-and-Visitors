@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Search Repository | MEC Lost & Found{% endblock %}
+
+{% block content %}
+<div class="gallery-header animate-fade">
+    <h1 class="section-title" style="text-align: left; margin-bottom: 1rem;">Browse Item Repository</h1>
+    <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Search the active system to check if your property has been spotted or returned.</p>
+</div>
+
+<!-- Premium Search & Filters -->
+<div class="search-bar-container glass-card animate-fade">
+    <form action="/gallery" method="GET" class="search-form">
+        <div class="search-input-group">
+            <i class="fas fa-search"></i>
+            <input type="text" name="query" value="{{ query }}" placeholder="Type keywords (e.g., Wallet, iPhone, Blue, Nike)...">
+        </div>
+
+        <div class="filter-group">
+            <select name="category" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                <option value="Electronics" {% if category == 'Electronics' %}selected{% endif %}>Electronics</option>
+                <option value="Documents" {% if category == 'Documents' %}selected{% endif %}>Documents</option>
+                <option value="Bags" {% if category == 'Bags' %}selected{% endif %}>Bags & Purses</option>
+                <option value="Accessories" {% if category == 'Accessories' %}selected{% endif %}>Accessories</option>
+                <option value="Stationery" {% if category == 'Stationery' %}selected{% endif %}>Books / Stationery</option>
+                <option value="Other" {% if category == 'Other' %}selected{% endif %}>Others</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <select name="status" onchange="this.form.submit()">
+                <option value="">All Statuses</option>
+                <option value="Lost" {% if status == 'Lost' %}selected{% endif %}>Lost</option>
+                <option value="Found" {% if status == 'Found' %}selected{% endif %}>Found (At Security)</option>
+                <option value="Returned" {% if status == 'Returned' %}selected{% endif %}>Returned</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-search">Filter Results</button>
+        {% if query or category or status %}
+            <a href="/gallery" class="btn-secondary" style="padding: 0.9rem 1.2rem;" title="Clear all filters"><i class="fas fa-xmark"></i></a>
+        {% endif %}
+    </form>
+</div>
+
+<!-- Items Repository Grid -->
+<div class="items-grid animate-scale">
+    {% for item in items %}
+        <div class="glass-card item-card">
+            <!-- Item Image display -->
+            <div class="item-image-wrapper">
+                {% if item.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" class="item-img" alt="{{ item.itemName }}">
+                {% else %}
+                    <div class="no-img-placeholder">
+                        <i class="fas fa-image fa-2x"></i>
+                        <span>No Image Attached</span>
+                    </div>
+                {% endif %}
+                
+                <!-- Status Badge Overlay -->
+                <div class="status-badge {% if item.status == 'Lost' %}badge-lost{% elif item.status == 'Found' %}badge-found{% else %}badge-returned{% endif %}">
+                    {{ item.status }}
+                </div>
+            </div>
+            
+            <div class="item-details">
+                <span class="item-category">{{ item.category }}</span>
+                <h3 class="item-title">{{ item.itemName }}</h3>
+                <p class="item-desc">{{ item.description | truncate(110, True) }}</p>
+                
+                <div class="item-meta">
+                    <span><i class="fas fa-location-dot"></i> {{ item.location }}</span>
+                    <span><i class="fas fa-calendar-check"></i> {{ item.dateLost }}</span>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="no-results">
+            <i class="fas fa-magnifying-glass-minus"></i>
+            <h3>No Items Found</h3>
+            <p>We couldn't find any records matching your criteria. Please refine your filters.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

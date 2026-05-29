@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome | MEC Digital Lost & Found{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title animate-fade">Reconnecting You with <br><span class="highlight-text">What Matters.</span></h1>
+        <p class="hero-subtitle animate-fade">Middle East College's digitized lost property repository. Instantly submit your lost item reports or scan the public gallery for found items holding in security.</p>
+        
+        <div class="hero-cta animate-fade" style="animation-delay: 0.2s;">
+            <a href="/report" class="btn-primary"><i class="fas fa-bullhorn"></i> Report a Lost Item</a>
+            <a href="/gallery" class="btn-secondary"><i class="fas fa-magnifying-glass"></i> View Found Items</a>
+        </div>
+    </div>
+    
+    <div class="hero-stats-grid animate-scale">
+        <!-- Real Dynamic Stats coming from App Context -->
+        <div class="stat-card glass-card">
+            <div class="stat-icon orange"><i class="fas fa-exclamation-triangle"></i></div>
+            <div>
+                <h3>{{ stats.lost }}</h3>
+                <p>Active Lost Reports</p>
+            </div>
+        </div>
+        <div class="stat-card glass-card">
+            <div class="stat-icon blue"><i class="fas fa-box-archive"></i></div>
+            <div>
+                <h3>{{ stats.found }}</h3>
+                <p>Items in Safe Keeping</p>
+            </div>
+        </div>
+        <div class="stat-card glass-card" style="border-color: rgba(16, 185, 129, 0.2);">
+            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10B981;"><i class="fas fa-handshake-angle"></i></div>
+            <div>
+                <h3>{{ stats.returned }}</h3>
+                <p>Items Successfully Returned</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="quick-guide animate-fade" style="animation-delay: 0.4s;">
+    <h2 class="section-title">How Does It Work?</h2>
+    <div class="guide-grid">
+        <div class="guide-step glass-card">
+            <span class="step-num">01</span>
+            <h4>Report Instantly</h4>
+            <p>Fill in clear descriptions, locations and photos. Your submission is logged instantly in our databases.</p>
+        </div>
+        <div class="guide-step glass-card">
+            <span class="step-num">02</span>
+            <h4>Automated Matching</h4>
+            <p>Our background logs alert MEC Security teams to review & cross-reference findings instantly.</p>
+        </div>
+        <div class="guide-step glass-card">
+            <span class="step-num">03</span>
+            <h4>Safe Collection</h4>
+            <p>View the status, drop by the Security Desk, verify ownership, and reclaim your belongings!</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
